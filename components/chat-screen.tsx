@@ -193,7 +193,7 @@ export default function ChatScreen({
                   {mem.media_url && mem.media_type === 'image' ? (
                     <div className="relative flex-shrink-0">
                       <img src={mem.media_url} alt="" className="h-5 w-5 rounded-md object-cover" />
-                      <ImageIcon className="absolute bottom-0.5 right-0.5 h-2.5 w-2.5 rounded-sm bg-black/55 p-0.5 text-white" />
+                      <ImageIcon className="absolute bottom-0.5 right-0.5 h-2.5 w-2.5 rounded-sm bg-black/55 p-0.5 text-white padding-1.5" />
                     </div>
                   ) : mem.media_url && mem.media_type === 'video' ? (
                     <div className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-md bg-neutral-100">
@@ -329,7 +329,7 @@ export default function ChatScreen({
       </div>
 
       {/* Input bar */}
-      <div className="border-t border-neutral-100 bg-white px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+      <div className="border-t border-neutral-100 bg-white px-1 py-1 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
         <div className="mx-auto flex max-w-md items-center gap-2">
           <div className="flex flex-1 min-w-0 items-center gap-2">
           <UploadButton
