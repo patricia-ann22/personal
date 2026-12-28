@@ -73,7 +73,16 @@
 .chat-scroll::-webkit-scrollbar-thumb:hover {
   background: hsl(0, 18%, 97%);
 }
+.chat-scroll ~ div .ut-button,
+.chat-scroll ~ div [data-ut-element="container"] {
+  display: inline-flex;
+  flex-shrink: 0;
+  width: auto;
+}
 
+.chat-scroll ~ div [data-ut-element="allowed-content"] {
+  display: none;
+}
 /* Memory strip scrollbar — thin and subtle */
 .memory-scroll::-webkit-scrollbar {
   height: 3px;
