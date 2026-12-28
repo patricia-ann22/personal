@@ -73,11 +73,24 @@
 .chat-scroll::-webkit-scrollbar-thumb:hover {
   background: hsl(0, 18%, 97%);
 }
-.chat-scroll ~ div .ut-button,
+/* UploadThing inline icon-button overrides */
+[data-ut-element="container"].ut-flex.ut-flex-col,
 .chat-scroll ~ div [data-ut-element="container"] {
-  display: inline-flex;
-  flex-shrink: 0;
-  width: auto;
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  width: auto !important;
+  flex-shrink: 0 !important;
+  gap: 0 !important;
+}
+
+[data-ut-element="allowed-content"],
+.chat-scroll ~ div [data-ut-element="allowed-content"] {
+  display: none !important;
+}
+
+[data-ut-element="button"] {
+  flex-shrink: 0 !important;
 }
 
 .chat-scroll ~ div [data-ut-element="allowed-content"] {
