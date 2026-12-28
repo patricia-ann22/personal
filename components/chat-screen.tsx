@@ -193,11 +193,11 @@ export default function ChatScreen({
                   {mem.media_url && mem.media_type === 'image' ? (
                     <div className="relative flex-shrink-0">
                       <img src={mem.media_url} alt="" className="h-5 w-5 rounded-md object-cover" />
-                      <ImageIcon className="absolute bottom-0.5 right-0.5 h-2.5 w-2.5 rounded-sm bg-black/55 p-0.5 text-white padding-1.5" />
+                      <ImageIcon className="absolute bottom-0.5 right-0.5 h-2.5 w-2.5 rounded-sm bg-black/55 p-0.5 text-white padding-0.5" />
                     </div>
                   ) : mem.media_url && mem.media_type === 'video' ? (
                     <div className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-md bg-neutral-100">
-                      <Video className="h-3.5 w-3.5 text-neutral-500" />
+                      <Video className="h-3.5 w-3.5 text-neutral-500 padding-0.5" />
                     </div>
                   ) : mem.media_url && String(mem.media_type) === 'audio' ? (
                     <div className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-md bg-neutral-100">
