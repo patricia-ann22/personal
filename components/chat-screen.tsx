@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Send, ImageIcon, Video, Gift, AudioLines, FileText, Plus, Trash2, Calendar } from 'lucide-react';
 import { useMutation, useQuery } from 'convex/react';
 import { api } from '@/convex/_generated/api';
@@ -188,7 +188,7 @@ export default function ChatScreen({
                     setInitialMemory(mem);
                     setMemoryOpen(true);
                   }}
-                  className="flex flex-shrink-0 items-center gap-2 rounded-xl bg-white/80 px-2.5 py-1.5 shadow-sm transition-all hover:bg-white active:scale-95"
+                  className="flex flex-shrink-0 items-center gap-1.5 rounded-xl bg-white/80 px-2.5 py-1.5 shadow-sm transition-all hover:bg-white active:scale-95"
                 >
                   {mem.media_url && mem.media_type === 'image' ? (
                     <div className="relative flex-shrink-0">
@@ -331,6 +331,7 @@ export default function ChatScreen({
       {/* Input bar */}
       <div className="border-t border-neutral-100 bg-white px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
         <div className="mx-auto flex max-w-md items-center gap-2">
+          <div className="flex flex-1 min-w-0 items-center gap-2">
           <UploadButton
             endpoint="mediaUploader"
             onUploadBegin={() => setUploading(true)}
@@ -367,6 +368,7 @@ export default function ChatScreen({
             placeholder="Message"
             className={`flex-1 rounded-full border border-neutral-200 bg-neutral-50 px-4 py-2.5 text-[15px] text-neutral-900 outline-none transition-all placeholder:text-neutral-300 focus:border-neutral-300 focus:bg-white focus:ring-1 focus:ring-neutral-200 ${myFont}`}
           />
+          </div>
 
           <button
             onClick={sendText}
