@@ -224,7 +224,7 @@ export default function ChatScreen({
 
       {/* Messages */}
       <div ref={scrollRef} className="chat-scroll flex-1 overflow-y-auto px-4 py-4">
-        <div className="mx-auto max-w-md space-y-3">
+        <div className="mx-auto max-w-md space-y-2.5">
           {messages.length === 0 && (
             <div className="flex flex-col items-center justify-center pt-20 text-center">
               <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-neutral-100">
@@ -260,7 +260,7 @@ export default function ChatScreen({
                 </div>
 
                 <div
-                  className={`group relative max-w-[75%] rounded-2xl px-4 py-2.5 ${
+                  className={`group relative max-w-[75%] rounded-2xl px-3 py-1.5 ${
                     mine
                       ? msg.sender === 'tough_honey'
                         ? 'bg-rose-50 text-neutral-900 rounded-br-md'
@@ -297,11 +297,11 @@ export default function ChatScreen({
                     </div>
                   )}
                   {msg.content && (
-                    <p className="whitespace-pre-wrap break-words text-[15px] leading-relaxed">
+                    <p className="whitespace-pre-wrap break-words text-[15px] leading-snug tracking-tight">
                       {msg.content}
                     </p>
                   )}
-                  <p className="mt-1 text-right text-[10px] text-neutral-400">
+                  <p className="mt-0.5 text-right text-[10px] text-neutral-400">
                     {formatTime(msg.created_at)}
                   </p>
                   {mine && (
