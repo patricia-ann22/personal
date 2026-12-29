@@ -63,17 +63,22 @@ export default function ChatScreen({
     if (typeof window === 'undefined' || !window.visualViewport) return;
     const vv = window.visualViewport;
     const onResize = () => {
-      const nextHeight = vv.height;
+      if (window.innerWidth > 768) {
+        setKeyboardOpen(false);
+        setViewportHeight('100dvh');
+        return;
+      }
+      const nextHeight = Math.round(vv.height);
       const isKeyboardVisible = window.innerHeight - nextHeight > 120;
       setKeyboardOpen(isKeyboardVisible);
       setViewportHeight(`${nextHeight}px`);
     };
     vv.addEventListener('resize', onResize);
-    vv.addEventListener('scroll', onResize);
+    window.addEventListener('resize', onResize);
     onResize();
     return () => {
       vv.removeEventListener('resize', onResize);
-      vv.removeEventListener('scroll', onResize);
+      window.removeEventListener('resize', onResize);
     };
   }, []);
 
@@ -141,11 +146,11 @@ export default function ChatScreen({
 
   return (
     <div
-      className="flex h-dvh w-fullflex-col overflow-hidden bg-white"
+      className="flex w-full max-w-full flex-col overflow-hidden bg-white"
       style={{ height: viewportHeight }}
     >
       {/* Header */}
-      <header className="flex items-center justify-between border-b border-neutral-100 px-4 py-3">
+      <header className="flex w-full shrink-0 flex-row items-center justify-between border-b border-neutral-100 px-4 py-3">
         <button
           onClick={() => setMemoryOpen(true)}
           className="flex items-center gap-1.5 rounded-full bg-neutral-900 px-3 py-1.5 transition-all active:scale-95"
@@ -181,7 +186,7 @@ export default function ChatScreen({
       </header>
 
       {memories.length > 0 && (
-        <div className="border-b border-neutral-100 bg-amber-50/50 px-4 py-2">
+        <div className="w-full shrink-0 border-b border-neutral-100 bg-amber-50/50 px-4 py-2">
           <div className="mx-auto flex max-w-md gap-2 overflow-x-auto memory-scroll pb-1">
             {memories.map((mem) => {
               const creatorMeta = USERS[mem.creator];
@@ -333,8 +338,11 @@ export default function ChatScreen({
       </div>
 
       {/* Input bar */}
-      <div className="shrink-0 border-t border-neutral-100 bg-white px-1 py-1 ${
-          keyboardOpen ? 'pb-1' : 'pb-[max(0.5rem,env(safe-area-inset-bottom))]'">
+      <div
+        className={`w-full shrink-0 border-t border-neutral-100 bg-white px-1 py-1 ${
+          keyboardOpen ? 'pb-1' : 'pb-[max(0.5rem,env(safe-area-inset-bottom))]'
+        }`}
+      >
         <div className="mx-auto flex max-w-md items-center gap-2">
           <div className="flex flex-1 min-w-0 items-center gap-2">
           <UploadButton
