@@ -50,7 +50,8 @@ export default function ChatScreen({
   const [bonusPulse, setBonusPulse] = useState(false);
   const [previewMedia, setPreviewMedia] = useState<Message | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<Message | null>(null);
-  const [viewportHeight, setViewportHeight] = useState('100vh');
+  const [viewportHeight, setViewportHeight] = useState('100dvh');
+  const [keyboardOpen, setKeyboardOpen] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
 
   const isGirl = currentUser === 'tough_honey';
@@ -62,7 +63,10 @@ export default function ChatScreen({
     if (typeof window === 'undefined' || !window.visualViewport) return;
     const vv = window.visualViewport;
     const onResize = () => {
-      setViewportHeight(`${vv.height}px`);
+      const nextHeight = vv.height;
+      const isKeyboardVisible = window.innerHeight - nextHeight > 120;
+      setKeyboardOpen(isKeyboardVisible);
+      setViewportHeight(`${nextHeight}px`);
     };
     vv.addEventListener('resize', onResize);
     vv.addEventListener('scroll', onResize);
@@ -137,7 +141,7 @@ export default function ChatScreen({
 
   return (
     <div
-      className="flex flex-col bg-white"
+      className="flex h-dvh w-fullflex-col overflow-hidden bg-white"
       style={{ height: viewportHeight }}
     >
       {/* Header */}
@@ -223,7 +227,7 @@ export default function ChatScreen({
       )}
 
       {/* Messages */}
-      <div ref={scrollRef} className="chat-scroll flex-1 overflow-y-auto px-4 py-4">
+      <div ref={scrollRef} className="chat-scroll min-h-0 flex-1 overflow-y-auto px-4 py-4">
         <div className="mx-auto max-w-md space-y-2.5">
           {messages.length === 0 && (
             <div className="flex flex-col items-center justify-center pt-20 text-center">
@@ -329,7 +333,8 @@ export default function ChatScreen({
       </div>
 
       {/* Input bar */}
-      <div className="border-t border-neutral-100 bg-white px-1 py-1 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+      <div className="shrink-0 border-t border-neutral-100 bg-white px-1 py-1 ${
+          keyboardOpen ? 'pb-1' : 'pb-[max(0.5rem,env(safe-area-inset-bottom))]'">
         <div className="mx-auto flex max-w-md items-center gap-2">
           <div className="flex flex-1 min-w-0 items-center gap-2">
           <UploadButton
